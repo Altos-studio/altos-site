@@ -952,6 +952,14 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
       spark=document.getElementById('winSpark'),vid=document.getElementById('vid'),poster=document.getElementById('poster');
 
   gsap.set(dash,{xPercent:-50,yPercent:-50,rotateX:60,rotateZ:mobile?-10:-16,scale:mobile?.9:.94,y:mobile?Math.round(window.innerHeight*.4):200,x:mobile?0:210});
+  function placeDash(){
+    if(!mobile)return;
+    var it=document.getElementById('introTitle'),ib=document.getElementById('intro').getBoundingClientRect();
+    var tb=it.getBoundingClientRect().bottom-ib.top;
+    var want=tb+28+dash.offsetHeight*.9*.3;
+    gsap.set(dash,{y:Math.round(want-ib.height*.62)});
+  }
+  placeDash();
   function setOrigin(){var oy=win.offsetTop+win.offsetHeight/2;gsap.set(dash,{transformOrigin:'50% '+oy+'px'});}
   setOrigin();
   var L=spark.getTotalLength?spark.getTotalLength():120;
@@ -990,7 +998,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
     .to('#hint',{autoAlpha:0,duration:.03},0)
     .to('.floor',{yPercent:16,autoAlpha:.2,duration:.3},0)
     .to(dash,{rotateX:5,rotateZ:0,x:0,y:mobile?-40:-6,scale:1,duration:.2,ease:'power2.inOut'},0)
-    .from('.ads tbody tr',{x:-50,autoAlpha:0,stagger:.01,duration:.08,ease:'power2.out'},.02)
+    .fromTo('.ads tbody tr',{x:-50,autoAlpha:0},{x:0,autoAlpha:1,stagger:.01,duration:.08,ease:'power2.out'},.02)
 
   /* 2 — the winning row lifts off, its numbers climb */
     .to(others,{opacity:.18,duration:.06},.13)
@@ -1013,7 +1021,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
   /* 5 — the brand line */
     .to(['#ad','#colL','#colR'],{autoAlpha:0,scale:.94,filter:'blur(8px)',duration:.04,ease:'power2.in'},.855)
     .to('#markLogo',{autoAlpha:1,y:0,duration:.05,ease:'power3.out'},.9)
-    .from('#markLogo .mb',{scaleY:0,transformOrigin:'50% 100%',stagger:.012,duration:.05,ease:'back.out(1.8)'},.905)
+    .fromTo('#markLogo .mb',{scaleY:0,transformOrigin:'50% 100%'},{scaleY:1,stagger:.012,duration:.05,ease:'back.out(1.8)'},.905)
     .to('#markH .w',{autoAlpha:1,y:0,filter:'blur(0px)',stagger:.005,duration:.05,ease:'power3.out'},.92)
     .to({},{duration:.05});
   gsap.set('#markLogo',{y:20});
@@ -1039,7 +1047,8 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
     }
   });
 
-  window.addEventListener('load',function(){setOrigin();ScrollTrigger.refresh();});
+  window.addEventListener('load',function(){if(window.scrollY<10){placeDash();tl.invalidate();}setOrigin();ScrollTrigger.refresh();});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(window.scrollY<10){placeDash();tl.invalidate();ScrollTrigger.refresh();}});
   window.addEventListener('resize',function(){setOrigin();});
 })();
 </script>
