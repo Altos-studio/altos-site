@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Altos Studio — Agence Meta Ads pour l'e-commerce</title>
+<meta property="og:title" content="Altos Studio — Agence Meta Ads pour l'e-commerce">
+<meta property="og:description" content="Stratégie créative et media buying Meta pour les marques e-commerce. Créas natives en français, anglais, allemand, néerlandais et italien.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05060B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060B'/%3E%3Crect x='14' y='36' width='9' height='16' rx='3' fill='%23fff'/%3E%3Crect x='27.5' y='26' width='9' height='26' rx='3' fill='%23fff'/%3E%3Crect x='41' y='14' width='9' height='38' rx='3' fill='%23D8FF3E'/%3E%3C/svg%3E">
+<meta name="description" content="Altos Studio — agence de stratégie créative et de media buying Meta pour les marques e-commerce. Créas natives en français, anglais, allemand, néerlandais et italien.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&display=swap">
+<style>
+/* Layout: a pinned 3D scene (an ad dashboard you fly into, then the winning ad playing) followed by an editorial site set entirely in one family — Jost, the logo's own face — varied by weight and italics. Light world only. */
+:root{
+  color-scheme: light;
+  --paper:#FFFFFF;
+  --mist:#F2F4FB;
+  --line:#E2E5F0;
+  --ink:#0D0E13;
+  --ink-2:#4B4F5E;
+  --ink-3:#8C91A3;
+  --blue:#2236FF;
+  --blue-2:#5A69FF;
+  --blue-soft:#E8EBFF;
+  --citron:#D8FF3E;
+  --citron-deep:#C6F11C;
+  --night:#05060B;
+  --hair:rgba(255,255,255,.08);
+  --f:"Jost","Futura","Avenir Next","Century Gothic",system-ui,sans-serif;
+  --r:16px;
+  --wrap:1240px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--f);font-weight:400;letter-spacing:-.02em;line-height:1.02;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:inherit}
+em{font-style:italic;font-weight:400}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.tnum{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:italic 500 15px/1 var(--f);color:var(--blue);letter-spacing:.01em}
+.kicker::before{content:"";width:22px;height:1.5px;background:currentColor}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+
+/* grain, very light */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opacity:.035;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 24px;border-radius:999px;font:500 16px/1 var(--f);text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .35s var(--ease),background .25s ease,box-shadow .35s var(--ease),color .25s ease}
+.btn .arr{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--citron);font-size:14px;transition:transform .35s var(--ease)}
+.btn-cta{background:var(--citron);color:var(--ink);box-shadow:0 0 0 1px rgba(13,14,19,.06) inset,0 8px 20px -12px rgba(130,170,0,.7)}
+.btn-cta:hover{background:var(--citron-deep);transform:translateY(-2px);box-shadow:0 0 0 1px rgba(13,14,19,.06) inset,0 16px 30px -14px rgba(130,170,0,.8)}
+.btn-cta:hover .arr{transform:translateX(3px) rotate(-45deg)}
+.btn-line{background:transparent;color:var(--ink);box-shadow:0 0 0 1.5px var(--ink) inset}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+.btn-sm{padding:11px 16px 11px 18px;font-size:15px}
+.btn-sm .arr{width:22px;height:22px;font-size:12px}
+
+/* ---------- Header ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--night)}
+.top{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:50;transition:background .4s ease,box-shadow .4s ease}
+.top.solid{background:rgba(255,255,255,.86);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{height:32px;width:auto}
+.brand b{font:500 13px/1 var(--f);letter-spacing:.34em}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a.l{font:400 16px/1 var(--f);text-decoration:none;color:var(--ink-2);position:relative}
+.nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.nav a.l:hover{color:var(--ink)}
+.nav a.l:hover::after{transform:scaleX(1);transform-origin:left}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--paper)}
+.lang button{border:0;background:transparent;font:500 13px/1 var(--f);padding:7px 11px;border-radius:999px;cursor:pointer;color:var(--ink-3);letter-spacing:.04em}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.top .btn-cta{transition:opacity .4s ease,transform .35s var(--ease),background .25s ease}
+.top.on-dark{color:#fff}
+.top.on-dark .brand .dk{fill:#fff;stroke:#fff}
+.top.on-dark .brand .dk-s{stroke:#fff}
+.top.on-dark .brand .sw{fill:#6E7390}
+.top.on-dark .nav a.l{color:#C9CCD8}
+.top.on-dark .nav a.l::after{background:#fff}
+.top.on-dark .lang{background:transparent;border-color:rgba(255,255,255,.18)}
+.top.on-dark .lang button{color:#A3A8BC}
+.top.on-dark .lang button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.top.on-dark.solid{background:rgba(5,6,11,.55);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.top .brand path,.top .brand rect{transition:fill .4s ease,stroke .4s ease}
+.top.in-intro .btn-cta{opacity:0;pointer-events:none;transform:translateY(-6px)}
+@media (max-width:900px){.nav a.l{display:none}.brand b{display:none}.nav{gap:12px}}
+@media (max-width:420px){.top .btn-cta{display:none}}
+
+/* ======================= INTRO — a dark, cinematic stage ======================= */
+.intro{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:var(--night);color:#fff}
+.stage{position:absolute;inset:0;perspective:1700px;perspective-origin:50% 30%}
+.beams{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.beams i{position:absolute;top:-30%;width:46vw;height:160%;filter:blur(60px);opacity:.55;mix-blend-mode:screen;border-radius:50%}
+.beams i:nth-child(1){left:8%;background:linear-gradient(180deg,rgba(34,54,255,.0),rgba(34,54,255,.55) 40%,rgba(34,54,255,0));transform:rotate(18deg);animation:sway 16s ease-in-out infinite alternate}
+.beams i:nth-child(2){right:4%;background:linear-gradient(180deg,rgba(90,105,255,0),rgba(90,105,255,.35) 45%,rgba(90,105,255,0));transform:rotate(-22deg);animation:sway 20s ease-in-out -6s infinite alternate-reverse}
+.beams i:nth-child(3){left:40%;width:22vw;background:linear-gradient(180deg,rgba(216,255,62,0),rgba(216,255,62,.12) 50%,rgba(216,255,62,0));transform:rotate(6deg);animation:sway 24s ease-in-out -3s infinite alternate}
+@keyframes sway{0%{translate:-4vw 0}100%{translate:5vw 2vh}}
+.floor{position:absolute;left:-30%;right:-30%;bottom:-34%;height:78%;transform:rotateX(72deg);transform-origin:bottom;
+  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(60% 80% at 50% 100%,#000 20%,transparent 75%);mask-image:radial-gradient(60% 80% at 50% 100%,#000 20%,transparent 75%)}
+.vign{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 45%,rgba(0,0,0,.75) 100%);z-index:8}
+.intro-title{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 118px);z-index:6}
+.intro-title .kicker{color:var(--citron);margin-bottom:26px}
+.intro-title h1{font-weight:400;font-size:clamp(46px,7.4vw,118px);letter-spacing:-.04em;line-height:.98;max-width:12ch}
+.intro-title h1 em{font-weight:300;color:#AEB7FF}
+.intro-title p{margin-top:22px;max-width:38ch;color:#A3A8BC;font-size:clamp(17px,1.5vw,20px);font-weight:300}
+.hint{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);transform:translateX(-50%);display:flex;align-items:center;gap:12px;font:italic 300 15px/1 var(--f);color:#A3A8BC;z-index:9}
+.hint i{display:block;width:22px;height:34px;border:1.2px solid #A3A8BC;border-radius:12px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:7px;width:2px;height:7px;margin-left:-1px;background:#fff;border-radius:2px;animation:wheel 1.7s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-3px)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+
+/* the ads manager, in dark glass */
+.dash{position:absolute;left:50%;top:62%;width:1120px;transform-style:preserve-3d;border-radius:22px;color:#E9ECF5;
+  background:linear-gradient(180deg,rgba(22,25,44,.92),rgba(10,11,20,.94));
+  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 80px 160px -60px rgba(34,54,255,.65),inset 0 1px 0 rgba(255,255,255,.06);will-change:transform}
+.dash-in{border-radius:22px;overflow:hidden;transform-style:preserve-3d}
+.dash-bar{display:flex;align-items:center;gap:14px;padding:16px 22px;border-bottom:1px solid var(--hair)}
+.dots{display:flex;gap:6px}.dots span{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.14)}
+.dash-bar .t{font:400 15px/1 var(--f);letter-spacing:.01em}
+.dash-bar .chip{margin-left:auto;font:300 13px/1 var(--f);color:#A3A8BC;padding:8px 13px;border:1px solid var(--hair);border-radius:999px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--hair)}
+.kpi{padding:20px 22px;border-right:1px solid var(--hair)}
+.kpi:last-child{border-right:0}
+.kpi small{display:block;font:italic 300 13px/1 var(--f);color:#7D8299}
+.kpi b{display:block;margin-top:12px;font:300 30px/1 var(--f);letter-spacing:-.02em}
+.kpi b.up{color:var(--citron)}
+table.ads{width:100%;border-collapse:collapse;font-size:14.5px;font-weight:300;transform-style:preserve-3d}
+.ads th{text-align:left;font:italic 300 13px/1 var(--f);color:#7D8299;padding:13px 22px;border-bottom:1px solid var(--hair)}
+.ads td{padding:13px 22px;border-bottom:1px solid var(--hair);white-space:nowrap}
+.ads td.n,.ads th.n{text-align:right}
+.ads tbody tr{transform-style:preserve-3d}
+.ads tbody tr:last-child td{border-bottom:0}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:#A3A8BC}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:#4A4F66}
+.st.on::before{background:#3EE08A;box-shadow:0 0 10px rgba(62,224,138,.6)}
+.st.learn::before{background:#F0AE2E}
+.thumb{display:inline-block;width:26px;height:34px;border-radius:6px;vertical-align:middle;margin-right:13px;background:linear-gradient(160deg,#2a2f4d,#171a2c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.thumb.v4{background:linear-gradient(160deg,#5A69FF,#2236FF)}
+.spark{width:84px;height:24px;vertical-align:middle}
+.spark path{fill:none;stroke:#3C4160;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+tr.win td{transition:background .5s ease,color .5s ease}
+tr.win.lit td{background:rgba(216,255,62,.08);color:#fff}
+tr.win.lit td:first-child{box-shadow:inset 3px 0 0 var(--citron)}
+tr.win .spark path{stroke:var(--citron);stroke-width:2.2}
+.roas-win{color:var(--citron);font-weight:500}
+
+/* before / after */
+.cmp-stage{position:absolute;inset:0;z-index:5;display:grid;place-items:center;pointer-events:none;padding-top:calc(env(safe-area-inset-top,0px) + 60px)}
+.cmp-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(28px,5vw,80px);width:min(1240px,100%);padding-inline:max(20px,env(safe-area-inset-left,0px))}
+.ad{position:relative;height:min(74vh,760px);aspect-ratio:9/16;max-width:86vw;border-radius:26px;overflow:hidden;background:#111;
+  box-shadow:0 0 0 1px rgba(255,255,255,.1),0 60px 120px -40px rgba(0,0,0,.9),0 40px 120px -50px rgba(34,54,255,.7);opacity:0}
+.ad .layer{position:absolute;inset:0;isolation:isolate}
+.ad .before{z-index:1}
+.ad .after{z-index:2}
+.ad .layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ad .after{clip-path:inset(0 0 0 100%)}
+.ad .after img{transform-origin:50% 70%}
+.ad-ui{position:absolute;top:16px;left:14px;right:14px;display:flex;align-items:center;gap:9px;font:500 13px/1.15 var(--f);z-index:2}
+.ad-ui .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 11px/1 var(--f)}
+.ad-ui small{display:block;font:italic 300 11px/1.2 var(--f);opacity:.8}
+.before .ad-ui{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.before .ad-ui .av{background:#ccc;color:#555}
+.after .ad-ui{color:#fff}
+.after .ad-ui .av{background:var(--citron);color:var(--ink)}
+.cheap-txt{position:absolute;left:14px;right:14px;top:16%;z-index:2;text-align:center;font:700 26px/1.1 Arial,Helvetica,sans-serif;color:#fff;-webkit-text-stroke:1.2px #000;paint-order:stroke fill;text-transform:uppercase}
+.cheap-txt span{display:inline-block;margin-top:8px;background:#E21B1B;color:#FFEF3A;-webkit-text-stroke:0;padding:4px 10px;font-size:22px;transform:rotate(-3deg)}
+.cheap-cta{position:absolute;left:12px;right:12px;bottom:14px;z-index:2;padding:12px;border-radius:6px;background:#E4E6EB;color:#333;font:600 14px/1 Arial,Helvetica,sans-serif;text-align:center}
+.after::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 22%,transparent 55%,rgba(0,0,0,.75))}
+.lux-cap{position:absolute;left:22px;right:22px;bottom:96px;z-index:2;color:#fff;font:400 clamp(22px,2.4vh,28px)/1.12 var(--f);letter-spacing:-.02em}
+.lux-cap em{font-weight:300;color:var(--citron)}
+.lux-cap small{display:block;margin-bottom:12px;font:italic 300 13px/1 var(--f);color:rgba(255,255,255,.7);letter-spacing:.02em}
+.lux-cta{position:absolute;left:16px;right:16px;bottom:18px;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border-radius:999px;background:#fff;color:var(--ink);font:500 14px/1 var(--f)}
+.lux-cta i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--citron);display:grid;place-items:center;font-size:12px}
+.ad{pointer-events:auto;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ad img{-webkit-user-drag:none;pointer-events:none}
+.divider b{transition:transform .3s var(--ease)}
+.ad:hover .divider b,.ad.drag .divider b{transform:scale(1.18)}
+.drag-hint{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);font:italic 300 14px/1 var(--f);color:#A3A8BC;white-space:nowrap;opacity:0}
+.ad{overflow:visible}
+.ad .layer{border-radius:26px;overflow:hidden}
+.divider{position:absolute;top:0;bottom:0;left:100%;width:0;z-index:4}
+.divider::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff;box-shadow:0 0 24px rgba(255,255,255,.7)}
+.divider b{position:absolute;top:50%;left:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font:500 15px/1 var(--f);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.tag{position:absolute;top:58px;z-index:3;font:italic 400 13px/1 var(--f);padding:8px 12px;border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tag.b{left:14px;background:rgba(0,0,0,.45);color:#fff}
+.tag.a{right:14px;background:var(--citron);color:var(--ink);opacity:0}
+.col{display:grid;gap:30px;opacity:0}
+.col.l{justify-items:end;text-align:right}
+.col h4{font:italic 300 18px/1 var(--f);letter-spacing:0;color:#A3A8BC}
+.col.r h4{color:var(--citron)}
+.met small{display:block;font:300 14px/1 var(--f);color:#7D8299}
+.met b{display:block;margin-top:8px;font:300 clamp(34px,3.6vw,56px)/1 var(--f);letter-spacing:-.04em;color:#fff}
+.col.l .met b{color:#6E7390}
+.col.r .met.big b{color:var(--citron)}
+.col .note{font:300 15px/1.5 var(--f);color:#A3A8BC;max-width:24ch}
+@media (max-width:860px){
+  .cmp-stage{place-items:start center;padding-top:calc(env(safe-area-inset-top,0px) + 84px)}
+  .cmp-grid{grid-template-columns:1fr 1fr;gap:38px 18px}
+  .drag-hint{bottom:-25px;font-size:12.5px}
+  .ad{grid-column:1/-1;grid-row:1;justify-self:center;height:min(60svh,560px)}
+  .col{gap:12px}
+  .col.l{justify-items:start;text-align:left}
+  .col .note{display:none}
+  .met b{font-size:26px;margin-top:4px}
+  .met small{font-size:12px}
+  .col h4{font-size:15px}
+  .met.hide-s{display:none}
+}
+
+/* closing beat */
+.mark{position:absolute;inset:0;z-index:9;display:grid;place-items:center;text-align:center;pointer-events:none}
+.mark-in{display:grid;justify-items:center;gap:30px;padding-inline:20px}
+.mark svg{width:clamp(120px,14vw,190px);height:auto;opacity:0}
+.mark h2{font-size:clamp(36px,5.4vw,84px);font-weight:300;letter-spacing:-.04em;line-height:1.02;max-width:15ch}
+.mark h2 .w{display:inline-block;opacity:0;transform:translateY(40%);filter:blur(8px)}
+.mark h2 em{color:var(--citron);font-weight:300}
+
+/* static fallback (reduced motion, or the libraries didn't load) */
+.static .intro{height:auto;min-height:0;padding-block:150px 70px}
+.static .stage{position:relative;perspective:none;height:auto}
+.static .floor,.static .mark,.static .hint,.static .cmp-stage,.static .beams i:nth-child(3){display:none}
+.static .intro-title{position:relative;top:auto}
+.static .dash{position:relative;left:auto;top:auto;transform:none;margin:44px auto 0;width:min(1120px,100%);overflow:hidden}
+@media (max-width:700px){.static .kpis{grid-template-columns:repeat(2,1fr)}.static .ads .hide-s{display:none}}
+@media (max-width:700px){
+  .dash{width:900px}
+  .hud .wrap{flex-direction:column;align-items:flex-start;gap:18px}
+  .hud-r{text-align:left;gap:26px}
+}
+
+/* ======================= SITE ======================= */
+section.s{padding-block:clamp(84px,11vw,150px)}
+.head{display:grid;gap:18px;max-width:820px;margin-bottom:clamp(44px,6vw,72px)}
+.head h2{font-size:clamp(36px,5vw,68px)}
+.head h2 em{color:var(--blue);font-weight:300}
+.head p{color:var(--ink-2);font-size:19px;max-width:58ch}
+
+/* manifesto */
+.manif{padding-block:clamp(90px,12vw,160px) clamp(60px,8vw,100px)}
+.manif-lines{display:grid;gap:.1em;font-size:clamp(34px,5.4vw,80px);font-weight:400;letter-spacing:-.03em;line-height:1.08}
+.manif-lines span{display:block;color:var(--ink)}
+.js .manif-lines span{color:#C9CCD8}
+.manif-lines span:last-child em{color:var(--blue)}
+.manif-foot{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;border-top:1px solid var(--line);padding-top:32px}
+.manif-foot p{color:var(--ink-2);font-size:19px;max-width:52ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+@media (max-width:860px){.manif-foot{grid-template-columns:1fr}.ctas{justify-content:flex-start}}
+
+/* language marquee */
+.marq{background:var(--blue);color:#fff;overflow:hidden;padding-block:22px;border-block:1px solid var(--blue)}
+.marq-track{display:flex;width:max-content;gap:0;will-change:transform}
+.marq-item{display:flex;align-items:center;gap:28px;padding-right:28px;font:400 clamp(26px,3.4vw,46px)/1 var(--f);letter-spacing:-.02em;white-space:nowrap}
+.marq-item em{font-weight:300}
+.marq-item i{width:12px;height:12px;border-radius:50%;background:var(--citron);flex:none}
+
+/* proof scoreboard */
+.proof{background:var(--ink);color:var(--paper)}
+.proof .kicker{color:var(--citron)}
+.proof .head p{color:#A9AEC0}
+.board{border-top:1px solid #262935}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:baseline;gap:30px;padding-block:28px;border-bottom:1px solid #262935}
+.row b{font:300 clamp(52px,7.6vw,116px)/.95 var(--f);letter-spacing:-.04em;white-space:nowrap}
+.row b .u{color:var(--citron);font-weight:300}
+.row b .s{font-size:.5em;letter-spacing:-.02em}
+.row>span{font-size:clamp(18px,1.8vw,24px);color:#C9CCD8;max-width:26ch;font-weight:300}
+.row>span em{color:#fff}
+.src{margin-top:30px;font:italic 400 14px/1.55 var(--f);color:#7D8296;max-width:76ch}
+@media (max-width:700px){.row{grid-template-columns:1fr;gap:10px}}
+
+/* case study */
+.case{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,6vw,90px);align-items:start}
+.case-meta{display:grid;gap:20px;position:sticky;top:110px}
+.case-meta h3{font-size:clamp(30px,3.4vw,46px);font-weight:400}
+.case-meta h3 em{color:var(--blue);font-weight:300}
+.case-meta p{color:var(--ink-2)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font:400 14px/1 var(--f);padding:9px 13px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2)}
+.case-body{display:grid;gap:0}
+.cb{padding-block:30px;border-top:1px solid var(--line);display:grid;grid-template-columns:180px 1fr;gap:28px}
+.cb:last-child{border-bottom:1px solid var(--line)}
+.cb h4{font:italic 400 18px/1.3 var(--f);color:var(--blue);letter-spacing:0}
+.cb p,.cb li{color:var(--ink-2)}
+.cb ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.cb li{display:grid;grid-template-columns:22px 1fr}
+.cb li::before{content:"→";color:var(--blue)}
+.cmp{display:grid;gap:16px}
+.cmp-row{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:16px}
+.cmp-row .track{height:14px;border-radius:99px;background:var(--mist);overflow:hidden}
+.cmp-row .fill{height:100%;border-radius:99px;background:#BEC3D3;width:0;transition:width 1.4s var(--ease)}
+.cmp-row.ours .fill{background:linear-gradient(90deg,var(--blue),var(--blue-2))}
+.cmp-row b{font:500 22px/1 var(--f);text-align:right}
+.cmp-row.ours b{color:var(--blue)}
+.concepts{width:100%;border-collapse:collapse;font-size:16px}
+.concepts th{text-align:left;font:italic 400 14px/1 var(--f);color:var(--ink-3);padding:0 10px 12px 0;border-bottom:1px solid var(--line)}
+.concepts td{padding:13px 10px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.concepts td.n,.concepts th.n{text-align:right;white-space:nowrap}
+.concepts td.r{color:var(--blue);font-weight:500}
+.concepts tr:last-child td{border-bottom:0}
+.tscroll{overflow-x:auto}
+@media (max-width:960px){.case{grid-template-columns:1fr}.case-meta{position:static}.cb{grid-template-columns:1fr;gap:12px}.cmp-row{grid-template-columns:110px 1fr 56px}}
+
+/* method: horizontal on desktop */
+.method{background:var(--mist);overflow:hidden}
+.hwrap{position:relative}
+.htrack{display:flex;gap:20px;will-change:transform}
+.step{flex:0 0 min(440px,82vw);min-height:420px;border-radius:24px;background:var(--paper);padding:34px 32px;display:flex;flex-direction:column;gap:18px;box-shadow:0 0 0 1px var(--line)}
+.step .n{font:italic 300 96px/1 var(--f);color:var(--blue);letter-spacing:-.04em}
+.step h3{font-size:34px;margin-top:auto}
+.step p{color:var(--ink-2);font-size:18px}
+.step.last{background:var(--ink);color:#fff;box-shadow:none}
+.step.last p{color:#B9BDCC}
+.step.last .n{color:var(--citron)}
+.hprog{margin-top:30px;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.hprog i{display:block;height:100%;width:0;background:var(--blue)}
+@media (max-width:900px){.htrack{flex-direction:column}.step{flex:auto;min-height:0}.step h3{margin-top:8px}.hprog{display:none}}
+
+/* why us */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.vs-col{border-radius:24px;padding:36px 34px 40px;min-width:0}
+.vs-col.them{background:var(--mist)}
+.vs-col.us{background:radial-gradient(90% 70% at 85% 0%,rgba(34,54,255,.75),transparent 70%),var(--night);color:#fff;box-shadow:0 40px 80px -40px rgba(34,54,255,.6)}
+.vs-col h3{font:italic 400 20px/1.2 var(--f);margin-bottom:26px;letter-spacing:0}
+.vs-col.them h3{color:var(--ink-3)}
+.vs-col.us h3{color:var(--citron)}
+.vs-col ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.vs-col li{padding-block:16px;border-top:1px solid rgba(13,14,19,.08);font-size:19px;line-height:1.4}
+.vs-col.us li{border-color:rgba(255,255,255,.18)}
+.vs-col.them li{color:var(--ink-3);text-decoration:line-through;text-decoration-color:rgba(140,145,163,.6);text-decoration-thickness:1.5px}
+.close-line{margin-top:44px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.close-line p{font:400 clamp(26px,3.2vw,42px)/1.15 var(--f);letter-spacing:-.02em;max-width:22ch}
+.close-line p em{color:var(--blue);font-weight:300}
+.close-sub{display:block;margin-top:16px;color:var(--ink-2);font-size:18px;font-weight:300;max-width:52ch}
+@media (max-width:820px){.vs{grid-template-columns:1fr}}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:1fr 1.08fr 1fr;gap:18px;align-items:stretch}
+.plan{border-radius:26px;padding:34px 30px;display:flex;flex-direction:column;gap:22px;background:var(--paper);box-shadow:0 0 0 1px var(--line);min-width:0;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.plan:hover{transform:translateY(-6px);box-shadow:0 0 0 1px var(--line),0 30px 60px -36px rgba(13,14,19,.3)}
+.plan.hot{background:var(--ink);color:#fff;box-shadow:0 40px 80px -40px rgba(34,54,255,.7);position:relative}
+.plan .badge{align-self:flex-start;font:italic 500 14px/1 var(--f);background:var(--citron);color:var(--ink);padding:8px 13px;border-radius:999px}
+.plan h3{font-size:34px}
+.plan .for{color:var(--ink-2);font-size:16px;min-height:52px}
+.plan.hot .for{color:#B9BDCC}
+.price{display:flex;align-items:baseline;gap:8px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.plan.hot .price{border-color:#2A2D3A}
+.price b{font:400 56px/1 var(--f);letter-spacing:-.04em}
+.price span{color:var(--ink-3);font-size:15px;font-style:italic}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:16.5px}
+.plan li{display:grid;grid-template-columns:24px 1fr}
+.plan li::before{content:"";width:16px;height:16px;margin-top:5px;border-radius:50%;background:var(--blue-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.2 2.2L11.5 5.7' fill='none' stroke='%232236FF' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.plan.hot li::before{background-color:var(--citron);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.2 2.2L11.5 5.7' fill='none' stroke='%230D0E13' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.plan li b{font-weight:600}
+.plan .btn{justify-content:center;margin-top:auto}
+.plan.hot .btn-line{color:#fff;box-shadow:0 0 0 1.5px #fff inset}
+.notes{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;color:var(--ink-2);font-size:16px}
+.notes div{padding-top:18px;border-top:1px solid var(--line)}
+.notes b{display:block;color:var(--ink);font-weight:500;font-size:19px;margin-bottom:6px}
+@media (max-width:980px){.plans{grid-template-columns:1fr}.plan .for{min-height:0}.notes{grid-template-columns:1fr}}
+
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px)}
+.faq .head{margin-bottom:0;align-content:start;position:sticky;top:110px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;font:500 22px/1.25 var(--f);letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary i{flex:0 0 34px;height:34px;border-radius:50%;background:var(--mist);position:relative;transition:transform .35s var(--ease),background .25s ease}
+summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:1.8px;margin:-.9px 0 0 -6.5px;background:var(--ink);border-radius:2px}
+summary i::after{transform:rotate(90deg);transition:transform .35s var(--ease)}
+summary:hover i{background:var(--blue-soft)}
+details[open] summary i{background:var(--citron);transform:rotate(180deg)}
+details[open] summary i::after{transform:rotate(0)}
+details p{padding:0 0 26px;color:var(--ink-2);max-width:60ch;font-size:18px}
+@media (max-width:880px){.faq{grid-template-columns:1fr}.faq .head{position:static}}
+
+/* final */
+.final{padding-block:0 clamp(80px,10vw,130px)}
+.fcard{position:relative;overflow:hidden;border-radius:34px;background:radial-gradient(70% 90% at 80% 0%,rgba(34,54,255,.85),transparent 70%),radial-gradient(40% 50% at 10% 100%,rgba(216,255,62,.14),transparent 70%),var(--night);color:#fff;padding:clamp(40px,7vw,96px) clamp(28px,6vw,80px)}
+.fcard h2{font-size:clamp(44px,7.4vw,120px);font-weight:400;letter-spacing:-.045em;max-width:11ch;position:relative;z-index:1}
+.fcard h2 em{font-weight:300;color:var(--citron)}
+.fcard .row2{position:relative;z-index:1;margin-top:40px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.fcard p{color:#A3A8BC;font-weight:300;max-width:42ch;font-size:19px}
+.fcard .fbars{position:absolute;right:6%;bottom:0;display:flex;align-items:flex-end;gap:18px;height:78%;opacity:.16}
+.fcard .fbars span{width:clamp(36px,5vw,70px);border-radius:16px 16px 0 0;background:#fff}
+.fcard .fbars span:nth-child(1){height:36%}.fcard .fbars span:nth-child(2){height:64%}.fcard .fbars span:nth-child(3){height:100%;background:var(--citron);opacity:1}
+.fcard small{display:block;margin-top:14px;font:italic 400 14px/1 var(--f);color:#BFC6FF}
+
+footer{padding-block:30px calc(30px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;color:var(--ink-3);font-size:15px}
+footer a{color:var(--ink-2);text-decoration:none}
+footer a:hover{color:var(--ink)}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+
+/* reveal — visible at rest, nudged when it enters */
+.rv{transition:transform .9s var(--ease),opacity .9s var(--ease)}
+.js .rv.pre{transform:translateY(28px)}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}.js .manif-lines span{color:var(--ink)}}
+</style>
+<style>:root{padding-top:0;padding-bottom:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<header class="top in-intro on-dark" id="top">
+  <div class="wrap">
+    <a class="brand" href="#intro" aria-label="Altos Studio">
+      <svg viewBox="30 30 620 290" aria-hidden="true">
+        <defs>
+          <linearGradient id="gDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3D44"/><stop offset=".5" stop-color="#0E0F12"/><stop offset=".65" stop-color="#2A2C31"/><stop offset="1" stop-color="#050505"/></linearGradient>
+          <linearGradient id="gSw" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B9BCC2"/><stop offset=".6" stop-color="#55585F"/><stop offset="1" stop-color="#1A1B1E"/></linearGradient>
+        </defs>
+        <path d="M70 318 C 300 300, 540 200, 560 100 C 568 55, 520 40, 440 62 C 515 52, 540 72, 528 106 C 505 180, 300 290, 70 318 Z" class="sw" fill="url(#gSw)"/>
+        <path class="dk" fill-rule="evenodd" d="M40 300 L170 36 L232 36 L262 300 L204 300 L198 246 L118 246 L92 300 Z M138 204 L194 204 L188 104 Z" fill="url(#gDark)"/>
+        <path d="M478 64 L345 64 Q285 64 285 118 Q285 170 345 170 L405 170 Q465 170 465 226 Q465 276 405 276 L232 276" class="dk-s" fill="none" stroke="url(#gDark)" stroke-width="48"/>
+        <rect class="dk" x="520" y="220" width="34" height="80" rx="9" fill="url(#gDark)"/>
+        <rect class="dk" x="562" y="160" width="34" height="140" rx="9" fill="url(#gDark)"/>
+        <rect x="604" y="80" width="34" height="220" rx="9" fill="#2236FF"/>
+        <path d="M621 40 L625 56 L641 60 L625 64 L621 80 L617 64 L601 60 L617 56 Z" fill="#2236FF"/>
+      </svg>
+      <b>ALTOS STUDIO</b>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="l" href="#resultats" data-i="nav1">Résultats</a>
+      <a class="l" href="#methode" data-i="nav2">Méthode</a>
+      <a class="l" href="#offres" data-i="nav3">Offres</a>
+      <a class="l" href="#faq" data-i="nav4">FAQ</a>
+      <div class="lang" role="group" aria-label="Langue">
+        <button type="button" id="lang-fr" aria-pressed="true">FR</button>
+        <button type="button" id="lang-en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-cta btn-sm" href="https://calendly.com/contact-altos-studio/30min" target="_blank" rel="noopener"><span data-i="cta">Réserver un appel</span><span class="arr">→</span></a>
+    </nav>
+  </div>
+</header>
+
+<!-- ======================= INTRO ======================= -->
+<section class="intro" id="intro" aria-label="Introduction">
+  <div class="stage" id="stage">
+    <div class="beams" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="floor" aria-hidden="true"></div>
+
+    <div class="intro-title wrap" id="introTitle">
+      <span class="kicker" data-i="h1k">Agence Meta Ads · E-commerce</span>
+      <h1 data-i="h1">Des pubs Meta qui <em>vendent</em>. Pas seulement qui tournent.</h1>
+      <p data-i="h1p">Stratégie créative et media buying pour les marques e-commerce qui visent plus grand.</p>
+    </div>
+
+    <div class="dash" id="dash" aria-hidden="true">
+      <div class="dash-in">
+        <div class="dash-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span class="t" data-i="d_title">Campagnes · Conversions · Europe</span>
+          <span class="chip" data-i="d_range">30 derniers jours</span>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><small data-i="k1">Dépense</small><b class="tnum" id="kpiSpend">84 210 €</b></div>
+          <div class="kpi"><small data-i="k2">Achats</small><b class="tnum" id="kpiBuy">1 742</b></div>
+          <div class="kpi"><small data-i="k3">Coût par achat</small><b class="tnum" id="kpiCpa">48,34 €</b></div>
+          <div class="kpi"><small>ROAS</small><b class="tnum up" id="kpiRoas">2,83</b></div>
+        </div>
+        <table class="ads">
+          <thead><tr><th data-i="c1">Créa</th><th data-i="c2">Statut</th><th class="hide-s" data-i="c4">Tendance</th><th class="n" data-i="c3">Dépense</th><th class="n">ROAS</th></tr></thead>
+          <tbody>
+            <tr><td><span class="thumb"></span><span data-i="r1">Facecam · Hook « 3 mois plus tard »</span></td><td><span class="st" data-i="s_off">En pause</span></td><td class="hide-s"><svg class="spark" viewBox="0 0 84 24"><path d="M2 8 L14 10 L26 9 L38 13 L50 15 L62 17 L74 19 L82 20"/></svg></td><td class="n tnum">412 €</td><td class="n tnum">0,84</td></tr>
+            <tr><td><span class="thumb v2"></span><span data-i="r2">Voix off + b-roll · Angle durabilité</span></td><td><span class="st" data-i="s_off">En pause</span></td><td class="hide-s"><svg class="spark" viewBox="0 0 84 24"><path d="M2 12 L14 11 L26 13 L38 12 L50 15 L62 14 L74 17 L82 17"/></svg></td><td class="n tnum">1 180 €</td><td class="n tnum">1,21</td></tr>
+            <tr><td><span class="thumb v3"></span><span data-i="r3">UGC · Unboxing · Hook question</span></td><td><span class="st on" data-i="s_on">Active</span></td><td class="hide-s"><svg class="spark" viewBox="0 0 84 24"><path d="M2 16 L14 14 L26 15 L38 12 L50 12 L62 11 L74 12 L82 10"/></svg></td><td class="n tnum">2 340 €</td><td class="n tnum">1,96</td></tr>
+            <tr class="win" id="winRow"><td><span class="thumb v4"></span><span data-i="r4">Voix off + b-roll · Texture · Hook démo</span></td><td><span class="st on" data-i="s_on">Active</span></td><td class="hide-s"><svg class="spark" viewBox="0 0 84 24"><path id="winSpark" d="M2 20 L12 18 L22 19 L32 15 L42 13 L52 10 L62 8 L72 5 L82 3"/></svg></td><td class="n tnum" id="winSpend">1 200 €</td><td class="n tnum roas-win" id="winRoas">1,20</td></tr>
+            <tr><td><span class="thumb v2"></span><span data-i="r5">Statique · Offre de lancement</span></td><td><span class="st on" data-i="s_on">Active</span></td><td class="hide-s"><svg class="spark" viewBox="0 0 84 24"><path d="M2 14 L14 13 L26 12 L38 13 L50 11 L62 12 L74 11 L82 11"/></svg></td><td class="n tnum">3 120 €</td><td class="n tnum">2,40</td></tr>
+            <tr><td><span class="thumb"></span><span data-i="r6">Carrousel · Avis clients</span></td><td><span class="st" data-i="s_off">En pause</span></td><td class="hide-s"><svg class="spark" viewBox="0 0 84 24"><path d="M2 10 L14 12 L26 14 L38 13 L50 16 L62 18 L74 18 L82 19"/></svg></td><td class="n tnum">860 €</td><td class="n tnum">1,12</td></tr>
+            <tr><td><span class="thumb v3"></span><span data-i="r7">UGC · Routine du matin · DE</span></td><td><span class="st learn" data-i="s_learn">Apprentissage</span></td><td class="hide-s"><svg class="spark" viewBox="0 0 84 24"><path d="M2 14 L14 14 L26 13 L38 14"/></svg></td><td class="n tnum">640 €</td><td class="n tnum">—</td></tr>
+            <tr><td><span class="thumb v4"></span><span data-i="r8">Voix off IA · Angle cadeau · NL</span></td><td><span class="st on" data-i="s_on">Active</span></td><td class="hide-s"><svg class="spark" viewBox="0 0 84 24"><path d="M2 15 L14 14 L26 12 L38 12 L50 10 L62 11 L74 9 L82 9"/></svg></td><td class="n tnum">1 920 €</td><td class="n tnum">2,72</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cmp-stage" id="cmp" aria-hidden="true">
+      <div class="cmp-grid">
+        <div class="col l" id="colL">
+          <h4 data-i="bf_h">Avant</h4>
+          <div class="met"><small>Hook rate</small><b class="tnum">12 %</b></div>
+          <div class="met hide-s"><small data-i="hud_ctr">Taux de clic</small><b class="tnum">0,8 %</b></div>
+          <div class="met"><small>ROAS</small><b class="tnum">1,20</b></div>
+          <p class="note" data-i="bf_n">Une photo produit, une promo criarde. La pub qu'on voit partout, et que personne ne regarde.</p>
+        </div>
+        <div class="ad" id="ad">
+          <div class="layer before">
+            <img src="ad-before.webp" alt="" onerror="this.style.display='none'">
+            <div class="ad-ui"><span class="av">B</span><div><span data-i="brandname">votremarque</span><small data-i="sponsored">Sponsorisé</small></div></div>
+            <span class="tag b" data-i="bf_h">Avant</span>
+            <div class="cheap-txt" data-i="cheap">Découvrez notre nouveau sérum !<br><span>-20 % aujourd'hui</span></div>
+            <div class="cheap-cta" data-i="cheap_cta">En savoir plus</div>
+          </div>
+          <div class="layer after" id="after">
+            <img src="ad-after.webp" alt="" id="afterImg" onerror="this.style.display='none'">
+            <div class="ad-ui"><span class="av">A</span><div><span data-i="brandname">votremarque</span><small data-i="sponsored">Sponsorisé</small></div></div>
+            <span class="tag a" id="tagA" data-i="af_h">Après</span>
+            <div class="lux-cap" data-i="lux"><small>Hook · 0:01</small>Trois sérums remplacés par <em>un seul flacon</em>.</div>
+            <div class="lux-cta"><span data-i="shop">Découvrir</span><i>→</i></div>
+          </div>
+          <div class="divider" id="divider"><b>↔</b></div>
+          <span class="drag-hint" id="dragHint" data-i="drag">Faites glisser</span>
+        </div>
+        <div class="col r" id="colR">
+          <h4 data-i="af_h2">Après, avec Altos</h4>
+          <div class="met"><small>Hook rate</small><b class="tnum" id="aHook">12 %</b></div>
+          <div class="met hide-s"><small data-i="hud_ctr">Taux de clic</small><b class="tnum" id="aCtr">0,8 %</b></div>
+          <div class="met big"><small>ROAS</small><b class="tnum" id="aRoas">1,20</b></div>
+          <p class="note" data-i="af_n">Le même produit. Un angle, un hook et une image pensés pour arrêter le scroll.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mark" id="mark">
+      <div class="mark-in">
+        <svg viewBox="30 30 620 290" aria-hidden="true" id="markLogo">
+          <path d="M70 318 C 300 300, 540 200, 560 100 C 568 55, 520 40, 440 62 C 515 52, 540 72, 528 106 C 505 180, 300 290, 70 318 Z" fill="#6E7390"/>
+          <path fill-rule="evenodd" d="M40 300 L170 36 L232 36 L262 300 L204 300 L198 246 L118 246 L92 300 Z M138 204 L194 204 L188 104 Z" fill="#fff"/>
+          <path d="M478 64 L345 64 Q285 64 285 118 Q285 170 345 170 L405 170 Q465 170 465 226 Q465 276 405 276 L232 276" fill="none" stroke="#fff" stroke-width="48"/>
+          <rect class="mb" x="520" y="220" width="34" height="80" rx="9" fill="#fff"/><rect class="mb" x="562" y="160" width="34" height="140" rx="9" fill="#fff"/><rect class="mb" x="604" y="80" width="34" height="220" rx="9" fill="#D8FF3E"/>
+          <path d="M621 40 L625 56 L641 60 L625 64 L621 80 L617 64 L601 60 L617 56 Z" fill="#D8FF3E"/>
+        </svg>
+        <h2 id="markH" data-i="mark">On fabrique les créas qui <em>gagnent</em>. Puis on les fait scaler.</h2>
+      </div>
+    </div>
+
+    <div class="vign" aria-hidden="true"></div>
+    <div class="hint" id="hint" aria-hidden="true"><i></i><span data-i="scroll">Faites défiler</span></div>
+  </div>
+</section>
+
+<!-- ======================= MANIFESTO ======================= -->
+<section class="manif" id="agence">
+  <div class="wrap">
+    <span class="kicker rv" data-i="mf_k">Ce qu'on fait</span>
+    <div class="manif-lines" id="manif" style="margin-top:28px">
+      <span data-i="mf1">On trouve l'angle.</span>
+      <span data-i="mf2">On écrit le script.</span>
+      <span data-i="mf3">On monte la vidéo.</span>
+      <span data-i="mf4">On pilote la pub.</span>
+      <span data-i="mf5"><em>Et on recommence avec ce qui vend.</em></span>
+    </div>
+    <div class="manif-foot rv">
+      <p data-i="mf_p">Création, media buying et analyse, réunis dans une seule équipe. Chaque nouvelle créa naît de vos chiffres réels, et chaque euro investi sert ce qui vend déjà.</p>
+      <div class="ctas">
+        <a class="btn btn-cta" href="https://calendly.com/contact-altos-studio/30min" target="_blank" rel="noopener"><span data-i="cta">Réserver un appel</span><span class="arr">→</span></a>
+        <a class="btn btn-line" href="#offres" data-i="see">Voir les offres</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-label="Langues : français, anglais, allemand, néerlandais, italien">
+  <div class="marq-track" id="marq">
+    <div class="marq-item"><span data-i="mq">Créas natives</span><i></i><em>Français</em><i></i><em>English</em><i></i><em>Deutsch</em><i></i><em>Nederlands</em><i></i><em>Italiano</em><i></i></div>
+    <div class="marq-item" aria-hidden="true"><span data-i="mq">Créas natives</span><i></i><em>Français</em><i></i><em>English</em><i></i><em>Deutsch</em><i></i><em>Nederlands</em><i></i><em>Italiano</em><i></i></div>
+    <div class="marq-item" aria-hidden="true"><span data-i="mq">Créas natives</span><i></i><em>Français</em><i></i><em>English</em><i></i><em>Deutsch</em><i></i><em>Nederlands</em><i></i><em>Italiano</em><i></i></div>
+  </div>
+</div>
+
+<!-- ======================= PROOF ======================= -->
+<section class="s proof" id="resultats">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kicker" data-i="p_eye">Résultats, de mars à novembre 2026</span>
+      <h2 data-i="p_h">Ce que nos créas ont produit pour l'un de nos clients.</h2>
+      <p data-i="p_p">Une marque e-commerce européenne, présente sur cinq marchés. Neuf mois de collaboration, résumés en quatre chiffres.</p>
+    </div>
+    <div class="board">
+      <div class="row rv"><b class="tnum"><span class="cnt" data-to="624500" data-fmt="int">624 500</span><span class="u s">&nbsp;€</span></b><span data-i="st1">de ventes générées par <em>nos créas</em></span></div>
+      <div class="row rv"><b class="tnum"><span class="u">+</span><span class="cnt" data-to="43">43</span><span class="u s">&nbsp;%</span></b><span data-i="st2">de ROAS par rapport à <em>la moyenne du compte</em></span></div>
+      <div class="row rv"><b class="tnum"><span class="cnt" data-to="4500" data-fmt="int">4 500</span></b><span data-i="st3">commandes passées <em>grâce à nos vidéos</em></span></div>
+      <div class="row rv"><b class="tnum"><span class="cnt" data-to="4.95" data-fmt="dec">4,95</span></b><span data-i="st4">de ROAS sur <em>notre meilleure créa</em>, déclinée en 5 langues</span></div>
+    </div>
+      </div>
+</section>
+
+<!-- ======================= CASE ======================= -->
+<section class="s" id="etude">
+  <div class="wrap case">
+    <div class="case-meta rv">
+      <span class="kicker" data-i="c_eye">Étude de cas</span>
+      <h3 data-i="c_h">Passer d'une marque qui performe à une marque qui <em>domine</em>.</h3>
+      <p data-i="c_p">Une marque e-commerce européenne déjà bien installée, qui voulait accélérer sur plusieurs marchés sans multiplier les prestataires.</p>
+      <div class="tags"><span data-i="t1">Stratégie créative</span><span data-i="t2">Scripts</span><span data-i="t3">Montage</span><span>Media buying</span><span data-i="t4">5 langues</span></div>
+      <div><a class="btn btn-cta" href="https://calendly.com/contact-altos-studio/30min" target="_blank" rel="noopener"><span data-i="cta2">Obtenir les mêmes résultats</span><span class="arr">→</span></a></div>
+    </div>
+    <div class="case-body">
+      <div class="cb rv">
+        <h4 data-i="b1_h">Le point de départ</h4>
+        <p data-i="b1_p">Un budget publicitaire conséquent, et le même plafond que rencontrent toutes les marques qui grandissent : les créas s'épuisent plus vite qu'on ne les remplace, et chaque nouveau marché exige les siennes.</p>
+      </div>
+      <div class="cb rv">
+        <h4 data-i="b2_h">Notre levier</h4>
+        <ul>
+          <li data-i="b2_1">Un flux continu de nouvelles créas, pour qu'aucune campagne ne s'essouffle.</li>
+          <li data-i="b2_2">Chaque gagnante déclinée nativement dans chaque langue, pour scaler sur plusieurs pays à la fois.</li>
+          <li data-i="b2_3">Des décisions prises sur les chiffres, créa par créa, jamais à l'intuition.</li>
+          <li data-i="b2_4">Une seule équipe aux commandes, de l'idée jusqu'au pilotage.</li>
+        </ul>
+      </div>
+      <div class="cb rv" id="cmpBlock">
+        <h4 data-i="b3_h">ROAS, octobre et novembre 2026</h4>
+        <div class="cmp">
+          <div class="cmp-row"><span data-i="b3_a">Moyenne du compte</span><div class="track"><div class="fill" data-w="57"></div></div><b class="tnum">2,83</b></div>
+          <div class="cmp-row ours"><span data-i="b3_b">Nos créas</span><div class="track"><div class="fill" data-w="82"></div></div><b class="tnum">4,04</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= METHOD ======================= -->
+<section class="s method" id="methode">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kicker" data-i="m_eye">Méthode</span>
+      <h2 data-i="m_h">Une boucle qui tourne <em>chaque semaine</em>.</h2>
+      <p data-i="m_p">Chaque créa est testée, mesurée, puis améliorée. Ce qui vend reçoit le budget, ce qui ne vend pas est coupé.</p>
+    </div>
+    <div class="hwrap" id="hwrap">
+      <div class="htrack" id="htrack">
+        <article class="step"><span class="n">01</span><h3 data-i="m1">Angles</h3><p data-i="m1p">On étudie votre produit, vos clients et vos concurrents pour trouver ce qui donne envie d'acheter.</p></article>
+        <article class="step"><span class="n">02</span><h3 data-i="m2">Scripts</h3><p data-i="m2p">Chaque concept devient un script, avec plusieurs hooks à tester dès les trois premières secondes.</p></article>
+        <article class="step"><span class="n">03</span><h3 data-i="m3">Production</h3><p data-i="m3p">Montage à partir de vos contenus, de créateurs UGC qu'on gère pour vous, de banques d'images et d'IA.</p></article>
+        <article class="step"><span class="n">04</span><h3 data-i="m4">Lancement</h3><p data-i="m4p">On structure et on pilote vos campagnes Meta, avec un nom de code par créa pour tout suivre.</p></article>
+        <article class="step last"><span class="n">05</span><h3 data-i="m5">Analyse</h3><p data-i="m5p">Hook rate, ROAS, coût par achat : on lit les chiffres, et on décide de la prochaine série de créas.</p></article>
+      </div>
+      <div class="hprog"><i id="hprog"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= WHY ======================= -->
+<section class="s" id="pourquoi">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kicker" data-i="w_eye">Pourquoi nous</span>
+      <h2 data-i="w_h">Un media buyer règle vos campagnes. Nous, on fabrique <em>ce qui les fait vendre</em>.</h2>
+    </div>
+    <div class="vs">
+      <div class="vs-col them rv">
+        <h3 data-i="w_a">Avec un media buyer seul</h3>
+        <ul>
+          <li data-i="wa1">Vous trouvez vous-même un monteur, des créateurs UGC et un copywriter.</li>
+          <li data-i="wa2">Les créas arrivent lentement, alors qu'elles s'usent en deux semaines.</li>
+          <li data-i="wa3">Quand les résultats baissent, chacun accuse l'autre.</li>
+          <li data-i="wa4">Un seul marché, une seule langue.</li>
+        </ul>
+      </div>
+      <div class="vs-col us rv">
+        <h3 data-i="w_b">Avec Altos Studio</h3>
+        <ul>
+          <li data-i="wb1">Un seul interlocuteur pour l'angle, le script, le montage, les pubs et l'analyse.</li>
+          <li data-i="wb2">Une nouvelle série de créas chaque mois, construite sur vos chiffres.</li>
+          <li data-i="wb3">Une seule responsabilité, clairement assumée : vos résultats.</li>
+          <li data-i="wb4">Des créas natives en français, anglais, allemand, néerlandais et italien.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="close-line rv">
+      <div><p data-i="w_q">Un seul partenaire. <em>Et l'esprit libre.</em></p><span class="close-sub" data-i="w_qs">Plus de monteur, de créateurs et de media buyer à coordonner. Vous confiez vos pubs à une seule équipe, et vous retrouvez le temps de faire grandir votre marque.</span></div>
+      <a class="btn btn-cta" href="https://calendly.com/contact-altos-studio/30min" target="_blank" rel="noopener"><span data-i="cta3">Parler de mes pubs</span><span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PLANS ======================= -->
+<section class="s method" id="offres" style="overflow:visible">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kicker" data-i="o_eye">Offres</span>
+      <h2 data-i="o_h">Trois formules. <em>Une même exigence.</em></h2>
+      <p data-i="o_p">Stratégie, créas et pilotage dans chacune d'elles. Seul le volume change.</p>
+    </div>
+    <div class="plans">
+      <article class="plan rv">
+        <h3 data-i="pl1">Lancement</h3>
+        <p class="for" data-i="pl1f">Pour démarrer avec un budget pub de 5 000 à 10 000 € par mois.</p>
+        <div class="price"><b class="tnum">1 500 €</b><span data-i="mo">HT par mois</span></div>
+        <ul>
+          <li data-i="l1a"><span><b>4 vidéos</b> et <b>4 visuels</b> par mois</span></li>
+          <li data-i="l1b">Environ 16 créas à tester</li>
+          <li data-i="f_strat">Stratégie créative mensuelle</li>
+          <li data-i="f_buy1">Media buying, optimisé chaque semaine</li>
+          <li data-i="f_rep1">Rapport mensuel</li>
+          <li data-i="f_lang1">1 langue</li>
+        </ul>
+        <a class="btn btn-line" href="https://calendly.com/contact-altos-studio/30min" target="_blank" rel="noopener" data-i="pick">Choisir Lancement</a>
+      </article>
+      <article class="plan hot rv">
+        <span class="badge" data-i="pop">Le plus choisi</span>
+        <h3>Performance</h3>
+        <p class="for" data-i="pl2f">Pour les marques qui investissent 10 000 à 20 000 € par mois et veulent accélérer.</p>
+        <div class="price"><b class="tnum">1 800 €</b><span data-i="mo">HT par mois</span></div>
+        <ul>
+          <li data-i="l2a"><span><b>8 vidéos</b> et <b>8 visuels</b> par mois</span></li>
+          <li data-i="l2b">Environ 32 créas à tester</li>
+          <li data-i="f_strat">Stratégie créative mensuelle</li>
+          <li data-i="f_buy1">Media buying, optimisé chaque semaine</li>
+          <li data-i="f_rep2">Rapport mensuel et appel de suivi</li>
+          <li data-i="f_lang1">1 langue</li>
+        </ul>
+        <a class="btn btn-cta" href="https://calendly.com/contact-altos-studio/30min" target="_blank" rel="noopener"><span data-i="cta">Réserver un appel</span><span class="arr">→</span></a>
+      </article>
+      <article class="plan rv">
+        <h3>Scale</h3>
+        <p class="for" data-i="pl3f">Pour les marques à plus de 30 000 € par mois qui ouvrent de nouveaux pays.</p>
+        <div class="price"><b class="tnum">3 500 €</b><span data-i="mo">HT par mois</span></div>
+        <ul>
+          <li data-i="l3a"><span><b>20 vidéos</b> et <b>20 visuels</b> par mois</span></li>
+          <li data-i="l3b">Environ 80 créas à tester</li>
+          <li data-i="f_strat2">Stratégie créative et veille concurrents</li>
+          <li data-i="f_buy2">Media buying, optimisé deux fois par semaine</li>
+          <li data-i="f_rep3">Rapport tous les 15 jours et deux appels</li>
+          <li data-i="f_lang3">Jusqu'à 3 langues, gestion UGC incluse</li>
+        </ul>
+        <a class="btn btn-line" href="https://calendly.com/contact-altos-studio/30min" target="_blank" rel="noopener" data-i="pick3">Choisir Scale</a>
+      </article>
+    </div>
+    <div class="notes rv">
+      <div><b data-i="n1h">Engagement de 3 mois</b><span data-i="n1">Puis de mois en mois. Trois mois, c'est le temps de tester, de trouver les gagnantes et de les faire scaler.</span></div>
+      <div><b data-i="n2h">Budget pub non inclus</b><span data-i="n2">Vous payez vos pubs directement à Meta. Nos honoraires couvrent la stratégie, les créas et le pilotage.</span></div>
+      <div><b data-i="n3h">Créateurs UGC</b><span data-i="n3">On les trouve et on les briefe. Leur rémunération, environ 150 € par vidéo, est à votre charge.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FAQ ======================= -->
+<section class="s" id="faq">
+  <div class="wrap faq">
+    <div class="head rv">
+      <span class="kicker">FAQ</span>
+      <h2 data-i="q_h">Les questions qu'on nous pose <em>avant de démarrer</em>.</h2>
+      <p data-i="q_p">Une autre question ? Posez-la pendant l'appel, il dure 30 minutes.</p>
+    </div>
+    <div>
+      <details><summary><span data-i="q1">Est-ce que vous tournez les vidéos ?</span><i aria-hidden="true"></i></summary><p data-i="a1">Non. On écrit les scripts et on monte les vidéos à partir de vos contenus existants, de créateurs UGC qu'on trouve et qu'on briefe pour vous, de banques d'images et d'IA. Vous n'avez rien à filmer.</p></details>
+      <details><summary><span data-i="q2">Quel budget pub faut-il pour travailler avec vous ?</span><i aria-hidden="true"></i></summary><p data-i="a2">Comptez au moins 5 000 € par mois pour l'offre Lancement, et 10 000 à 20 000 € pour l'offre Performance. En dessous, il y a trop peu de données pour tester sérieusement.</p></details>
+      <details><summary><span data-i="q3">En combien de temps les premières créas sont-elles prêtes ?</span><i aria-hidden="true"></i></summary><p data-i="a3">Sous 10 jours après l'accès à votre compte publicitaire et à vos contenus. On commence par analyser vos pubs actuelles pour savoir quoi tester en premier.</p></details>
+      <details><summary><span data-i="q4">Est-ce que je garde la main sur mon compte publicitaire ?</span><i aria-hidden="true"></i></summary><p data-i="a4">Oui. Vous nous donnez un accès partenaire depuis votre Business Manager. Le compte, les données et les créas restent à vous, même si on arrête de travailler ensemble.</p></details>
+      <details><summary><span data-i="q5">Dans quelles langues travaillez-vous ?</span><i aria-hidden="true"></i></summary><p data-i="a5">Français, anglais, allemand, néerlandais et italien. Les créas sont adaptées pour chaque marché, pas simplement traduites.</p></details>
+      <details><summary><span data-i="q6">Et si une créa ne fonctionne pas ?</span><i aria-hidden="true"></i></summary><p data-i="a6">C'est prévu, et c'est même le cœur de la méthode. Tester, c'est accepter qu'une partie des créas ne gagne pas : c'est précisément ce qui fait émerger les meilleures. Chaque échec nous apprend quelque chose sur votre audience. On l'analyse, on corrige le tir, et la série suivante part de là. Ce qui compte, c'est la trajectoire sur trois mois, pas une pub isolée.</p></details>
+      <details><summary><span data-i="q7">Que se passe-t-il pendant l'appel ?</span><i aria-hidden="true"></i></summary><p data-i="a7">30 minutes pour regarder vos pubs actuelles, vos objectifs et votre budget. À la fin, on vous dit quelle offre vous convient, ou si on n'est pas le bon partenaire pour vous.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FINAL ======================= -->
+<section class="final">
+  <div class="wrap">
+    <div class="fcard rv">
+      <div class="fbars" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h2 data-i="f_h">Prêt à faire <em>scaler</em> vos pubs ?</h2>
+      <div class="row2">
+        <p data-i="f_p">Trente minutes pour passer vos chiffres en revue et identifier votre prochaine marge de croissance. Sans engagement.</p>
+        <div>
+          <a class="btn btn-cta" href="https://calendly.com/contact-altos-studio/30min" target="_blank" rel="noopener"><span data-i="cta">Réserver un appel</span><span class="arr">→</span></a>
+                  </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Altos Studio</span>
+    <nav aria-label="Pied de page">
+      <a href="#resultats" data-i="nav1">Résultats</a>
+      <a href="#methode" data-i="nav2">Méthode</a>
+      <a href="#offres" data-i="nav3">Offres</a>
+      <a href="#faq" data-i="nav4">FAQ</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var root=document.documentElement;
+  root.classList.add('js');
+
+  /* ---------------- i18n ---------------- */
+  var EN={
+    nav1:"Results",nav2:"Method",nav3:"Plans",nav4:"FAQ",cta:"Book a call",
+    h1k:"Meta Ads agency · E-commerce",h1:'Meta ads that <em>sell</em>. Not just ads that run.',h1p:"Creative strategy and media buying for e-commerce brands with bigger ambitions.",hud_ctr:"Click-through rate",bf_h:"Before",af_h:"After",af_h2:"After, with Altos",bf_n:"A product photo, a loud promo. The ad you see everywhere, and nobody watches.",af_n:"The same product. An angle, a hook and an image designed to stop the scroll.",cheap:"Discover our new serum!<br><span>-20% today</span>",cheap_cta:"Learn more",drag:"Drag the bar",lux:"<small>Hook · 0:01</small>Three serums replaced by <em>a single bottle</em>.",brandname:"yourbrand",sponsored:"Sponsored",shop:"Discover",
+    d_title:"Campaigns · Conversions · Europe",d_range:"Last 30 days",k1:"Spend",k2:"Purchases",k3:"Cost per purchase",
+    c1:"Creative",c2:"Status",c3:"Spend",c4:"Trend",s_off:"Paused",s_on:"Active",s_learn:"Learning",
+    r1:"Facecam · Hook “3 months later”",r2:"Voice-over + b-roll · Durability angle",r3:"UGC · Unboxing · Question hook",r4:"Voice-over + b-roll · Texture · Demo hook",r5:"Static · Launch offer",r6:"Carousel · Customer reviews",r7:"UGC · Morning routine · DE",r8:"AI voice-over · Gift angle · NL",
+        mark:'We build the creatives that <em>win</em>. Then we scale them.',scroll:"Scroll",
+    mf_k:"What we do",mf1:"We find the angle.",mf2:"We write the script.",mf3:"We edit the video.",mf4:"We run the ad.",mf5:"<em>And we do it again with what sells.</em>",
+    mf_p:"Creative, media buying and analysis, brought together in one team. Every new creative is born from your real numbers, and every euro you invest backs what already sells.",see:"See the plans",
+    mq:"Native creatives",
+    p_eye:"Results, March to November 2026",p_h:"What our creatives produced for one of our clients.",p_p:"A European e-commerce brand, present in five markets. Nine months of partnership, summed up in four numbers.",
+    st1:"in sales generated by <em>our creatives</em>",st2:"ROAS versus <em>the account average</em>",st3:"orders driven <em>by our videos</em>",st4:"ROAS on <em>our best creative</em>, adapted into 5 languages",
+    c_eye:"Case study",c_h:"From a brand that performs to a brand that <em>leads</em>.",c_p:"An established European e-commerce brand that wanted to accelerate across several markets without adding more vendors.",
+    t1:"Creative strategy",t2:"Scripts",t3:"Editing",t4:"5 languages",cta2:"Get the same results",
+    b1_h:"The starting point",b1_p:"A substantial ad budget, and the same ceiling every growing brand hits: creatives wear out faster than they are replaced, and every new market demands its own.",
+    b2_h:"Our leverage",b2_1:"A continuous flow of new creatives, so no campaign ever runs out of breath.",b2_2:"Every winner adapted natively into each language, to scale across several countries at once.",b2_3:"Decisions made on the numbers, creative by creative, never on gut feeling.",b2_4:"One team at the controls, from the idea to the media buying.",
+    b3_h:"ROAS, October and November 2026",b3_a:"Account average",b3_b:"Our creatives",
+    m_eye:"Method",m_h:'A loop that runs <em>every week</em>.',m_p:"Every creative is tested, measured, then improved. What sells gets the budget, what doesn't gets cut.",
+    m1:"Angles",m1p:"We study your product, your customers and your competitors to find what makes people want to buy.",
+    m2:"Scripts",m2p:"Each concept becomes a script, with several hooks to test in the first three seconds.",
+    m3:"Production",m3p:"Editing from your own content, UGC creators we manage for you, stock footage and AI.",
+    m4:"Launch",m4p:"We structure and run your Meta campaigns, with a code name per creative to track everything.",
+    m5:"Analysis",m5p:"Hook rate, ROAS, cost per purchase: we read the numbers and decide the next batch of creatives.",
+    w_eye:"Why us",w_h:'A media buyer tunes your campaigns. We build <em>what makes them sell</em>.',
+    w_a:"With a media buyer alone",wa1:"You find an editor, UGC creators and a copywriter yourself.",wa2:"Creatives arrive slowly, while they wear out in two weeks.",wa3:"When results drop, everyone blames someone else.",wa4:"One market, one language.",
+    w_b:"With Altos Studio",wb1:"One partner for the angle, the script, the edit, the ads and the analysis.",wb2:"A new batch of creatives every month, built on your numbers.",wb3:"One responsibility, fully owned: your results.",wb4:"Native creatives in French, English, German, Dutch and Italian.",
+    w_q:'One partner. <em>And a clear mind.</em>',w_qs:"No more editor, creators and media buyer to coordinate. You hand your ads to one team, and get back the time to grow your brand.",cta3:"Talk about my ads",
+    o_eye:"Plans",o_h:'Three plans. <em>One standard.</em>',o_p:"Strategy, creatives and media buying in each. Only the volume changes.",
+    pl1:"Launch",pl1f:"To get started with an ad budget of €5,000 to €10,000 a month.",mo:"excl. VAT per month",
+    l1a:"<span><b>4 videos</b> and <b>4 statics</b> a month</span>",l1b:"About 16 creatives to test",f_strat:"Monthly creative strategy",f_buy1:"Media buying, optimised weekly",f_rep1:"Monthly report",f_lang1:"1 language",pick:"Choose Launch",
+    pop:"Most chosen",pl2f:"For brands investing €10,000 to €20,000 a month that want to accelerate.",
+    l2a:"<span><b>8 videos</b> and <b>8 statics</b> a month</span>",l2b:"About 32 creatives to test",f_rep2:"Monthly report and follow-up call",
+    pl3f:"For brands above €30,000 a month opening new countries.",
+    l3a:"<span><b>20 videos</b> and <b>20 statics</b> a month</span>",l3b:"About 80 creatives to test",f_strat2:"Creative strategy and competitor watch",f_buy2:"Media buying, optimised twice a week",f_rep3:"Report every two weeks and two calls",f_lang3:"Up to 3 languages, UGC management included",pick3:"Choose Scale",
+    n1h:"3-month commitment",n1:"Then month to month. Three months is the time it takes to test, find the winners and scale them.",
+    n2h:"Ad budget not included",n2:"You pay Meta directly for your ads. Our fee covers strategy, creatives and management.",
+    n3h:"UGC creators",n3:"We find and brief them. Their fee, about €150 per video, is paid by you.",
+    q_h:'The questions we get <em>before we start</em>.',q_p:"Another question? Ask it on the call, it takes 30 minutes.",
+    q1:"Do you shoot the videos?",a1:"No. We write the scripts and edit the videos from your existing content, UGC creators we find and brief for you, stock footage and AI. You don't have to film anything.",
+    q2:"What ad budget do I need to work with you?",a2:"Plan for at least €5,000 a month for Launch, and €10,000 to €20,000 for Performance. Below that, there isn't enough data to test properly.",
+    q3:"How fast are the first creatives ready?",a3:"Within 10 days of getting access to your ad account and your content. We start by analysing your current ads to know what to test first.",
+    q4:"Do I keep control of my ad account?",a4:"Yes. You give us partner access from your Business Manager. The account, the data and the creatives stay yours, even if we stop working together.",
+    q5:"Which languages do you work in?",a5:"French, English, German, Dutch and Italian. Creatives are adapted for each market, not just translated.",
+    q6:"What if a creative doesn't work?",a6:"That's expected, and it is the core of the method. Testing means accepting that some creatives won't win: that is exactly what brings the best ones to the surface. Every miss teaches us something about your audience. We analyse it, adjust course, and the next batch builds on it. What matters is the trajectory over three months, not a single ad.",
+    q7:"What happens on the call?",a7:"30 minutes to look at your current ads, your goals and your budget. At the end, we tell you which plan fits, or if we're not the right partner for you.",
+    f_h:'Ready to <em>scale</em> your ads?',f_p:"Thirty minutes to review your numbers and pinpoint your next growth lever. No commitment."
+  };
+  var FR={};
+  document.querySelectorAll('[data-i]').forEach(function(el){var k=el.getAttribute('data-i');if(!(k in FR))FR[k]=el.innerHTML;});
+  var lang='fr';
+  function setLang(l){
+    lang=l;var d=l==='en'?EN:FR;
+    document.querySelectorAll('[data-i]').forEach(function(el){var k=el.getAttribute('data-i');if(d[k]!=null)el.innerHTML=d[k];});
+    root.lang=l;
+    document.getElementById('lang-fr').setAttribute('aria-pressed',l==='fr');
+    document.getElementById('lang-en').setAttribute('aria-pressed',l==='en');
+    try{localStorage.setItem('altos-lang',l);}catch(e){}
+    splitMark(); paintCounters(); if(window.ScrollTrigger)ScrollTrigger.refresh();
+  }
+  document.getElementById('lang-fr').addEventListener('click',function(){setLang('fr');});
+  document.getElementById('lang-en').addEventListener('click',function(){setLang('en');});
+
+  /* split the closing headline into words for the reveal */
+  function splitMark(){
+    var h=document.getElementById('markH');
+    var tmp=document.createElement('div');tmp.innerHTML=h.innerHTML.replace(/<span class="w">|<\/span>/g,'');
+    var out='';
+    tmp.childNodes.forEach(function(n){
+      if(n.nodeType===3){n.textContent.split(/(\s+)/).forEach(function(t){out+=/^\s+$/.test(t)||t===''?t:'<span class="w">'+t+'</span>';});}
+      else{out+='<span class="w">'+n.outerHTML+'</span>';}
+    });
+    h.innerHTML=out;
+  }
+
+  /* number formats */
+  function nf(v,dec){var s=v.toFixed(dec);if(lang==='fr'){var p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return p.join(',');}return Number(s).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});}
+  function eur(v,dec){return lang==='fr'?nf(v,dec||0)+' €':'€'+nf(v,dec||0);}
+
+  var cnts=[].slice.call(document.querySelectorAll('.cnt'));
+  function paintCounters(){cnts.forEach(function(el){var to=parseFloat(el.dataset.to),f=el.dataset.fmt;el.textContent=f==='dec'?nf(to,2):f==='int'?nf(to,0):nf(to,0);});}
+
+  var start='fr';
+  try{var s=localStorage.getItem('altos-lang');if(s)start=s;}catch(e){}
+  if(location.hash==='#en')start='en';
+  if(start==='en')setLang('en');else{splitMark();paintCounters();}
+
+  /* ---------------- header ---------------- */
+  var top=document.getElementById('top'),manif=document.getElementById('agence'),introEl=document.getElementById('intro');
+  function onScroll(){var y=window.scrollY||0;top.classList.toggle('solid',y>20);top.classList.toggle('in-intro',manif.getBoundingClientRect().top>window.innerHeight*.6);top.classList.toggle('on-dark',introEl.getBoundingClientRect().bottom>72);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* ---------------- light reveals ---------------- */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target);}});},{rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.rv').forEach(function(el){if(el.getBoundingClientRect().top>window.innerHeight){el.classList.add('pre');io.observe(el);}});
+    var cio=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;cio.unobserve(e.target);
+      var el=e.target,to=parseFloat(el.dataset.to),f=el.dataset.fmt,t0=null,dur=1600;
+      (function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/dur),k=1-Math.pow(1-p,4),v=to*k;el.textContent=f==='dec'?nf(v,2):nf(v,0);if(p<1)requestAnimationFrame(step);})(performance.now());
+    });},{threshold:.5});
+    cnts.forEach(function(el){if(el.getBoundingClientRect().top>window.innerHeight)cio.observe(el);});
+    var cmp=document.getElementById('cmpBlock');
+    var bio=new IntersectionObserver(function(es){if(es[0].isIntersecting){cmp.querySelectorAll('.fill').forEach(function(f){f.style.width=f.dataset.w+'%';});bio.disconnect();}},{threshold:.4});
+    bio.observe(cmp);
+  }
+
+  /* ---------------- motion ---------------- */
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!window.gsap||!window.ScrollTrigger){
+    root.classList.add('static');
+    document.querySelectorAll('.fill').forEach(function(f){f.style.width=f.dataset.w+'%';});
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* smooth, inertial scrolling */
+  var lenis=null;
+  if(window.Lenis){
+    try{
+      lenis=new Lenis({duration:1.25,easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t));},smoothWheel:true,wheelMultiplier:.9,touchMultiplier:1.4});
+      lenis.on('scroll',ScrollTrigger.update);
+      gsap.ticker.add(function(t){lenis.raf(t*1000);});
+      gsap.ticker.lagSmoothing(0);
+      document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length<2)return;var t=document.querySelector(id);if(!t)return;e.preventDefault();lenis.scrollTo(t,{offset:id==='#intro'?0:-70,duration:1.6});});});
+    }catch(e){lenis=null;}
+  }
+
+  var mobile=window.matchMedia('(max-width:700px)').matches;
+  var dash=document.getElementById('dash'),win=document.getElementById('winRow'),
+      others=[].slice.call(document.querySelectorAll('.ads tbody tr')).filter(function(r){return r!==win;}),
+      roasEl=document.getElementById('winRoas'),spendEl=document.getElementById('winSpend'),kR=document.getElementById('kpiRoas'),kS=document.getElementById('kpiSpend'),kB=document.getElementById('kpiBuy'),kC=document.getElementById('kpiCpa'),
+      spark=document.getElementById('winSpark'),vid=document.getElementById('vid'),poster=document.getElementById('poster');
+
+  gsap.set(dash,{xPercent:-50,yPercent:-50,rotateX:60,rotateZ:-16,scale:mobile?.78:.94,y:mobile?70:200,x:mobile?0:210});
+  function setOrigin(){var oy=win.offsetTop+win.offsetHeight/2;gsap.set(dash,{transformOrigin:'50% '+oy+'px'});}
+  setOrigin();
+  var L=spark.getTotalLength?spark.getTotalLength():120;
+  gsap.set(spark,{strokeDasharray:L,strokeDashoffset:L*.75});
+
+  var st={roas:1.2,spend:1200,kr:2.83,ks:84210,kb:1742,kc:48.34};
+  function paint(){roasEl.textContent=nf(st.roas,2);spendEl.textContent=eur(st.spend);kR.textContent=nf(st.kr,2);kS.textContent=eur(st.ks);kB.textContent=nf(st.kb,0);kC.textContent=eur(st.kc,2);}
+  paint();
+
+  /* before / after: the wheel drags the divider */
+  var cmpS={x:100},aHook=document.getElementById('aHook'),aCtr=document.getElementById('aCtr'),aRoas=document.getElementById('aRoas'),
+      afterL=document.getElementById('after'),divider=document.getElementById('divider'),afterImg=document.getElementById('afterImg');
+  var dragX=null,lastScrollX=100,dragging=false,adEl=document.getElementById('ad');
+  function xFrom(e){var r=adEl.getBoundingClientRect();return Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));}
+  adEl.addEventListener('pointerdown',function(e){if(gsap.getProperty(adEl,'opacity')<.5)return;dragging=true;adEl.classList.add('drag');try{adEl.setPointerCapture(e.pointerId);}catch(_){};dragX=xFrom(e);paintCmp();});
+  adEl.addEventListener('pointermove',function(e){if(!dragging)return;dragX=xFrom(e);paintCmp();});
+  function endDrag(){dragging=false;adEl.classList.remove('drag');}
+  adEl.addEventListener('pointerup',endDrag);adEl.addEventListener('pointercancel',endDrag);
+  function paintCmp(){
+    if(!dragging&&dragX!==null&&Math.abs(cmpS.x-lastScrollX)>1.5)dragX=null;
+    if(dragX===null)lastScrollX=cmpS.x;
+    var x=dragX!==null?dragX:cmpS.x,k=1-x/100,e=k*k*(3-2*k);
+    afterL.style.clipPath='inset(0 0 0 '+x+'%)';divider.style.left=x+'%';
+    aHook.textContent=nf(12+29*e,0)+'\u00a0%';aCtr.textContent=nf(.8+2.4*e,1)+'\u00a0%';aRoas.textContent=nf(1.2+3.75*e,2);
+    gsap.set(afterImg,{scale:1.12-.12*k});
+  }
+
+  var tl=gsap.timeline({
+    defaults:{ease:'none'},
+    scrollTrigger:{trigger:'#intro',start:'top top',end:mobile?'+=460%':'+=560%',scrub:1.2,pin:true,anticipatePin:1,
+      onUpdate:function(self){var p=self.progress;win.classList.toggle('lit',p>.1&&p<.42);}}
+  });
+
+  /* 1 — the ads manager rises out of the dark and straightens */
+  tl.to('#introTitle',{autoAlpha:0,y:-70,filter:'blur(6px)',duration:.08,ease:'power2.in'},0)
+    .to('#hint',{autoAlpha:0,duration:.03},0)
+    .to('.floor',{yPercent:16,autoAlpha:.2,duration:.3},0)
+    .to(dash,{rotateX:5,rotateZ:0,x:0,y:mobile?-30:-6,scale:mobile?.72:1,duration:.2,ease:'power2.inOut'},0)
+    .from('.ads tbody tr',{x:-50,autoAlpha:0,stagger:.01,duration:.08,ease:'power2.out'},.02)
+
+  /* 2 — the winning row lifts off, its numbers climb */
+    .to(others,{opacity:.18,duration:.06},.13)
+    .to(win,{z:110,scale:1.04,duration:.08,ease:'back.out(2.2)'},.14)
+    .to(spark,{strokeDashoffset:0,duration:.14,ease:'power1.out'},.16)
+    .to(st,{roas:4.95,spend:38900,kr:3.42,ks:121880,kb:2910,kc:41.9,duration:.16,ease:'power2.out',onUpdate:paint},.16)
+
+  /* 3 — the dashboard recedes into the dark, the ad rises */
+    .to(dash,{y:mobile?-160:-220,scale:mobile?.6:.82,rotateX:-8,autoAlpha:0,filter:'blur(10px)',duration:.1,ease:'power2.in'},.34)
+    .fromTo('#ad',{autoAlpha:0,y:120,scale:.86,rotateX:14},{autoAlpha:1,y:0,scale:1,rotateX:0,duration:.1,ease:'power3.out'},.4)
+    .fromTo('#colL',{autoAlpha:0,x:mobile?0:-40},{autoAlpha:1,x:0,duration:.07,ease:'power2.out'},.45)
+    .fromTo('#colR',{autoAlpha:0,x:mobile?0:40},{autoAlpha:1,x:0,duration:.07,ease:'power2.out'},.47)
+
+  /* 4 — the wheel drags the divider: before becomes after */
+    .to(cmpS,{x:0,duration:.32,ease:'power1.inOut',onUpdate:paintCmp},.52)
+    .to('#tagA',{autoAlpha:1,duration:.03},.7)
+    .to('#colL',{autoAlpha:.35,duration:.1},.7)
+    .to('#dragHint',{autoAlpha:1,duration:.04},.5)
+
+  /* 5 — the brand line */
+    .to(['#ad','#colL','#colR'],{autoAlpha:0,scale:.94,filter:'blur(8px)',duration:.04,ease:'power2.in'},.855)
+    .to('#markLogo',{autoAlpha:1,y:0,duration:.05,ease:'power3.out'},.9)
+    .from('#markLogo .mb',{scaleY:0,transformOrigin:'50% 100%',stagger:.012,duration:.05,ease:'back.out(1.8)'},.905)
+    .to('#markH .w',{autoAlpha:1,y:0,filter:'blur(0px)',stagger:.005,duration:.05,ease:'power3.out'},.92)
+    .to({},{duration:.05});
+  gsap.set('#markLogo',{y:20});
+  paintCmp();
+
+  /* manifesto lines light up as they pass */
+  document.querySelectorAll('#manif span').forEach(function(s){
+    gsap.to(s,{color:'#0D0E13',ease:'none',scrollTrigger:{trigger:s,start:'top 85%',end:'top 55%',scrub:true}});
+  });
+
+  /* language band: drifts, speeds up with scroll velocity */
+  var marq=document.getElementById('marq'),mx=0,vel=0;
+  if(lenis)lenis.on('scroll',function(e){vel=e.velocity||0;});
+  gsap.ticker.add(function(){var w=marq.children[0].offsetWidth;mx-=(.6+Math.min(Math.abs(vel)*.35,14));if(-mx>=w)mx+=w;marq.style.transform='translateX('+mx+'px)';vel*=.92;});
+
+  /* method: horizontal pass on wide screens */
+  ScrollTrigger.matchMedia({
+    '(min-width:901px)':function(){
+      var track=document.getElementById('htrack');
+      var dist=function(){return Math.max(0,track.scrollWidth-document.getElementById('hwrap').offsetWidth);};
+      gsap.to(track,{x:function(){return -dist();},ease:'none',scrollTrigger:{trigger:'#methode',start:'top top',end:function(){return '+='+dist()*1.1;},pin:true,scrub:1,invalidateOnRefresh:true,
+        onUpdate:function(self){document.getElementById('hprog').style.width=(self.progress*100)+'%';}}});
+    }
+  });
+
+  window.addEventListener('load',function(){setOrigin();ScrollTrigger.refresh();});
+  window.addEventListener('resize',function(){setOrigin();});
+})();
+</script>
+</body>
+</html>
